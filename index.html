@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ئێربیلیان تراڤڵ | Erbilian Travel &amp; Tourism — Erbil</title>
+  <meta name="description" content="کۆمپانیای گەشتیاری و فڕۆکەوانیی ئێربیلیان لە هەولێر (شەقامی قاسملۆ، نزیک ٦٠ مەتری) — ٤.٩ ئەستێرە و ٢٠١+ هەڵسەنگاندن. تکتی فڕۆکە، ڤیزای شنگن و دوبەی، و پاکێجی گەشتیاری.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0b192c;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --danger: #dc2626;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+    .container { inline-size: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+
+    .top-strip {
+      background: var(--navy);
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      padding-block: 0.5rem;
+    }
+    .top-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      padding: 0.2rem;
+      border-radius: 999px;
+      gap: 0.2rem;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn[aria-pressed="true"] { background: var(--sky); color: #fff; }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.85rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-icon {
+      inline-size: 2.7rem;
+      block-size: 2.7rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sky), #1d4ed8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+    .brand-name { font-weight: 900; font-size: 1.2rem; display: block; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; color: var(--sky-dark); font-weight: 700; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--sky); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-sky { background: var(--sky); color: #fff; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
+    .btn-sky:hover { background: var(--sky-dark); }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+
+    .hero {
+      background: radial-gradient(circle at 20% 25%, rgba(2, 132, 199, 0.28), transparent 45%),
+                  linear-gradient(135deg, #061224, var(--navy));
+      color: #fff;
+      padding-block: clamp(2.8rem, 5.5vw, 4.75rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-block-end: 1rem;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.24; margin: 0 0 1rem; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 1.65rem; max-inline-size: 56ch; }
+
+    .booking-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 1.65rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.32);
+    }
+    .booking-card h2 { margin: 0 0 0.35rem; font-size: 1.26rem; color: var(--navy); }
+    .field { margin-block-end: 0.85rem; }
+    .field label { display: block; font-weight: 700; font-size: 0.86rem; margin-block-end: 0.25rem; }
+    .field input, .field select {
+      inline-size: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font: inherit;
+    }
+    .err { display: none; color: var(--danger); font-size: 0.8rem; font-weight: 700; margin-block-start: 0.25rem; }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) { border-color: var(--danger); background: #fef2f2; }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) + .err { display: block; }
+
+    .section { padding-block: clamp(3rem, 5.5vw, 4.5rem); }
+    .section-white { background: var(--surface); }
+    .sec-head { text-align: center; max-inline-size: 660px; margin: 0 auto 2.25rem; }
+    .sec-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); color: var(--navy); margin: 0 0 0.5rem; }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1.3rem;
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(11, 25, 44, 0.05);
+    }
+    .pkg-banner {
+      padding: 1.25rem;
+      color: #fff;
+      background: linear-gradient(135deg, #0369a1, #1e3a8a);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pkg-body { padding: 1.35rem; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .info-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .wa-fab {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-end: 1.25rem;
+      z-index: 50;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding-block: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-inner">
+      <span id="t_topLoc">📍 هەولێر، شەقامی قاسملۆ (بەرامبەر سەندیکای پارێزەران) • 0750 614 1717</span>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn" data-lang="ckb" aria-pressed="true">کوردی</button>
+        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">✈️</span>
+        <span>
+          <span class="brand-name" id="t_brandName">ئێربیلیان تراڤڵ</span>
+          <span class="brand-sub" id="t_brandSub">Erbilian Travel &amp; Tourism • Aviation</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#packages" id="t_navPkg">پاکێج و ڤیزاکان</a></li>
+          <li><a href="#inquiry" id="t_navInq">داواکاری گەشت</a></li>
+          <li><a href="#office" id="t_navOff">ناونیشانی ئۆفیس</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-wa" href="https://wa.me/9647506141717" target="_blank" rel="noopener" id="t_headerWa">
+        💬 پەیوەندی واتسئەپ
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="rating-pill" id="t_ratingPill">★ 4.9 لە Google Maps (٢٠١+ هەڵسەنگاندنی گەشتیاران لە هەولێر)</div>
+          <h1 id="t_heroTitle">گەشتە جیهانییەکانت و تکتی فڕۆکە بە متمانەی <span>ئێربیلیان تراڤڵ</span></h1>
+          <p id="t_heroDesc">
+            دابینکردنی هەرزانترین تکتی فڕۆکە بۆ هەموو جیهان، مامەڵەی ڤیزای شنگن و دوبەی و تورکیا، و گرووپی گەشتیاری خێزانی و مانگی هەنگوینی بە خزمەتگوزاری VIP لە هەولێرەوە.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+            <a href="#packages" class="btn btn-sky" id="t_heroCta1">🌍 بینینی پاکێج و ڤیزاکان</a>
+            <a href="tel:+9647506141717" class="btn btn-outline" id="t_heroCta2">📞 0750 614 1717</a>
+          </div>
+        </div>
+
+        <div class="booking-card" id="inquiry">
+          <h2 id="t_formTitle">داواکاری نرخ و تکت و ڤیزا</h2>
+          <p style="margin:0 0 1rem;font-size:0.88rem;color:var(--muted);" id="t_formSub">وڵات و ژمارەی گەشتیار بنێرە تا یەکسەر لە واتسئەپ باشترین ئۆفەرت بۆ بنێرین.</p>
+          <form id="tripForm" novalidate>
+            <div class="field">
+              <label for="trName" id="t_lblName">ناوی بەڕێزت</label>
+              <input type="text" id="trName" required minlength="2" placeholder="نموونە: کاروان عومەر">
+              <div class="err">تکایە ناو بنووسە.</div>
+            </div>
+            <div class="field">
+              <label for="trPhone" id="t_lblPhone">ژمارەی مۆبایل / واتسئەپ</label>
+              <input type="tel" id="trPhone" required minlength="7" placeholder="0750 XXX XXXX">
+              <div class="err">تکایە ژمارەی مۆبایل بنووسە.</div>
+            </div>
+            <div class="field">
+              <label for="trDest" id="t_lblDest">خزمەتگوزاری یان وڵاتی مەبەست</label>
+              <select id="trDest"></select>
+            </div>
+            <div class="field">
+              <label for="trDate" id="t_lblDate">بەرواری گەشت و ژمارەی کەس</label>
+              <input type="text" id="trDate" required placeholder="نموونە: ١٥ی مانگ — ٢ گەورە و ١ منداڵ">
+              <div class="err">تکایە بەروار و ژمارەی گەشتیار بنووسە.</div>
+            </div>
+            <button type="submit" class="btn btn-sky" style="inline-size:100%;" id="t_submitBtn">💬 وەرگرتنی نرخ لە واتسئەپ</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="t_pkgHeading">پاکێجە گەشتیارییەکان و خزمەتگوزاریی ڤیزا</h2>
+          <p style="color:var(--muted);margin:0;" id="t_pkgSub">تکتی ڕاستەوخۆ لە فڕۆکەخانەی نێودەوڵەتیی هەولێرەوە لەگەڵ هۆتێلی ٤★ و ٥★ و گواستنەوەی تایبەت.</p>
+        </div>
+        <div class="pkg-grid" id="pkgGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="office">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="t_offHeading">ناونیشانی ئۆفیسی سەرەکی و کاتی دەوام</h2>
+        </div>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3 style="margin-top:0;color:var(--navy);" id="t_addrTitle">📍 ناونیشان لە هەولێر</h3>
+            <p id="t_addrBody" style="margin:0 0 1rem;color:var(--muted);">هەولێر — شەقامی قاسملۆ، بەرامبەر سەندیکای پارێزەرانی کوردستان، نزیک شەقامی ٦٠ مەتری</p>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=36.1686185,44.0109181" id="t_mapBtn">🗺 کردنەوەی لە Google Maps</a>
+          </div>
+          <div class="info-box">
+            <h3 style="margin-top:0;color:var(--navy);" id="t_hoursTitle">🕒 کاتی کارکردن</h3>
+            <p id="t_hoursBody" style="margin:0 0 1rem;color:var(--muted);">شەممە تا پێنجشەممە: ٩:٠٠ی بەیانی – ٨:٠٠ی ئێوارە</p>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/9647506141717" id="t_callBtn">💬 واتسئەپی فەرمی: 0750 614 1717</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong style="color:#fff;">Erbilian Travel &amp; Tourism - Aviation Company</strong> — Kasimlo St, Near 60m St, Erbil • 0750 614 1717
+    </div>
+  </footer>
+
+  <a class="wa-fab" href="https://wa.me/9647506141717" target="_blank" rel="noopener">💬 WhatsApp: 0750 614 1717</a>
+
+  <script>
+    const I18N = {
+      ckb: {
+        dir: 'rtl',
+        t_topLoc: '📍 هەولێر، شەقامی قاسملۆ (بەرامبەر سەندیکای پارێزەران) • 0750 614 1717',
+        t_brandName: 'ئێربیلیان تراڤڵ',
+        t_brandSub: 'Erbilian Travel & Tourism • گەشتیاری و فڕۆکەوانی',
+        t_navPkg: 'پاکێج و ڤیزاکان',
+        t_navInq: 'داواکاری گەشت',
+        t_navOff: 'ناونیشانی ئۆفیس',
+        t_headerWa: '💬 پەیوەندی واتسئەپ',
+        t_ratingPill: '★ 4.9 لە Google Maps (٢٠١+ هەڵسەنگاندنی گەشتیاران لە هەولێر)',
+        t_heroTitle: 'گەشتە جیهانییەکانت و تکتی فڕۆکە بە متمانەی <span>ئێربیلیان تراڤڵ</span>',
+        t_heroDesc: 'دابینکردنی هەرزانترین تکتی فڕۆکە بۆ هەموو جیهان، مامەڵەی ڤیزای شنگن و دوبەی و تورکیا، و گرووپی گەشتیاری خێزانی و مانگی هەنگوینی بە خزمەتگوزاری VIP لە هەولێرەوە.',
+        t_heroCta1: '🌍 بینینی پاکێج و ڤیزاکان',
+        t_heroCta2: '📞 0750 614 1717',
+        t_formTitle: 'داواکاری نرخ و تکت و ڤیزا',
+        t_formSub: 'وڵات و ژمارەی گەشتیار بنێرە تا یەکسەر لە واتسئەپ باشترین ئۆفەرت بۆ بنێرین.',
+        t_lblName: 'ناوی بەڕێزت',
+        t_lblPhone: 'ژمارەی مۆبایل / واتسئەپ',
+        t_lblDest: 'خزمەتگوزاری یان وڵاتی مەبەست',
+        t_lblDate: 'بەرواری گەشت و ژمارەی کەس',
+        t_submitBtn: '💬 وەرگرتنی نرخ لە واتسئەپ',
+        t_pkgHeading: 'پاکێجە گەشتیارییەکان و خزمەتگوزاریی ڤیزا',
+        t_pkgSub: 'تکتی ڕاستەوخۆ لە فڕۆکەخانەی نێودەوڵەتیی هەولێرەوە لەگەڵ هۆتێلی ٤★ و ٥★ و گواستنەوەی تایبەت.',
+        t_offHeading: 'ناونیشانی ئۆفیسی سەرەکی و کاتی دەوام',
+        t_addrTitle: '📍 ناونیشان لە هەولێر',
+        t_addrBody: 'هەولێر — شەقامی قاسملۆ، بەرامبەر سەندیکای پارێزەرانی کوردستان، نزیک شەقامی ٦٠ مەتری',
+        t_mapBtn: '🗺 کردنەوەی لە Google Maps',
+        t_hoursTitle: '🕒 کاتی کارکردن',
+        t_hoursBody: 'شەممە تا پێنجشەممە: ٩:٠٠ی بەیانی – ٨:٠٠ی ئێوارە',
+        t_callBtn: '💬 واتسئەپی فەرمی: 0750 614 1717',
+        askBtn: 'داواکردنی ئەم ئۆفەرە ←',
+        packages: [
+          { tag: 'گەشتی خێزانی', icon: '🇹🇷', title: 'ئیستەنبوڵ و ئەنتاڵیا — ٧ شەو / ٨ ڕۆژ', desc: 'تکتی ڕاستەوخۆ لە هەولێرەوە + هۆتێلی ٥★ بە نانی بەیانی + گواستنەوەی فڕۆکەخانە و ڤیزای ئەلیکترۆنی.' },
+          { tag: 'ڤیزا + گەشت', icon: '🇦🇪', title: 'دوبەی و ئەبوزەبی VIP — ٦ ڕۆژ', desc: 'ڤیزای فەرمی ئیمارات + تکتی چوون و گەڕانەوە + هۆتێل لە سەنتەری دوبەی و گەشتی سەفاری.' },
+          { tag: 'ڕێکخستنی فایل', icon: '🇪🇺', title: 'ڤیزای شنگن، بەریتانیا و کەنەدا', desc: 'ئامادەکردنی پڕۆفیشناڵی تەواوی فایلی ڤیزا، حجزکردنی مەوعیدی سەفارەت، بیمەی تەندروستی و پلانی گەشت.' },
+          { tag: 'بێ ڤیزا / ئاسان', icon: '🇬🇪', title: 'جۆرجیا و ئازەربایجان (تبلیسی و باکۆ)', desc: 'پاکێجی تایبەتی هاوینە و زستانە لەگەڵ ڕێبەری گەشتیاری و گواستنەوەی تایبەت.' },
+          { tag: 'گەشتی ڕۆحانی', icon: '🕋', title: 'گەشتی عومرەی VIP (مەککە و مەدینە)', desc: 'هۆتێلی نزیک حەرەم + فڕۆکەی ڕاستەوخۆ + ڤیزا و خزمەتگوزاری تەواو بۆ عومرەکاران.' },
+          { tag: '٢٤/٧ فڕۆکەوانی', icon: '🎫', title: 'بڕینی تکتی فڕۆکە بۆ هەموو هێڵە جیهانییەکان', desc: 'تورکیش، قەتەری، فڵای دوبەی، عێراقییە، ڕۆیاڵ جۆردەنیەن و ئەوروپا بە نرخی تایبەتی بریکار.' }
+        ]
+      },
+      ar: {
+        dir: 'rtl',
+        t_topLoc: '📍 أربيل، شارع قاسملو (مقابل نقابة المحامين، قرب ٦٠ متري) • 0750 614 1717',
+        t_brandName: 'إربيليان للسفر والسياحة',
+        t_brandSub: 'Erbilian Travel & Tourism • شركة طيران وسياحة',
+        t_navPkg: 'العروض والتأشيرات',
+        t_navInq: 'طلب عرض سعر',
+        t_navOff: 'موقع الشركة',
+        t_headerWa: '💬 تواصل عبر واتساب',
+        t_ratingPill: '★ 4.9 على خرائط جوجل (أكثر من ٢٠١ تقييم ممتاز في أربيل)',
+        t_heroTitle: 'رحلاتك العالمية وتذاكر الطيران بثقة <span>إربيليان للسفر والسياحة</span>',
+        t_heroDesc: 'حجوزات تذاكر الطيران لكافة أنحاء العالم، تأشيرات شنغن ودبي وتركيا، وبرامج سياحية عائلية وشهر عسل بخدمات VIP من مطار أربيل الدولي.',
+        t_heroCta1: '🌍 تصفح العروض والتأشيرات',
+        t_heroCta2: '📞 0750 614 1717',
+        t_formTitle: 'استعلام فوري عن التذاكر والتأشيرات',
+        t_formSub: 'أرسل وجهتك وتاريخ السفر لنوافيك بأفضل الأسعار فوراً عبر واتساب.',
+        t_lblName: 'الاسم الكامل',
+        t_lblPhone: 'رقم الهاتف / واتساب',
+        t_lblDest: 'الوجهة أو الخدمة المطلوبة',
+        t_lblDate: 'تاريخ السفر وعدد المسافرين',
+        t_submitBtn: '💬 احصل على السعر عبر واتساب',
+        t_pkgHeading: 'البرامج السياحية وخدمات الفيزا والطيران',
+        t_pkgSub: 'رحلات مباشرة من مطار أربيل مع فنادق ٤★ و ٥★ واستقبال مطار.',
+        t_offHeading: 'عنوان المكتب الرئيسي وأوقات العمل',
+        t_addrTitle: '📍 عنواننا في أربيل',
+        t_addrBody: 'أربيل — شارع قاسملو، مقابل نقابة محامي كوردستان، قرب شارع ٦٠ متري',
+        t_mapBtn: '🗺 فتح الموقع في خرائط جوجل',
+        t_hoursTitle: '🕒 أوقات الدوام',
+        t_hoursBody: 'السبت إلى الخميس: 9:00 صباحاً – 8:00 مساءً',
+        t_callBtn: '💬 واتساب الشركة: 0750 614 1717',
+        askBtn: 'اطلب هذا العرض ←',
+        packages: [
+          { tag: 'عائلي ومميز', icon: '🇹🇷', title: 'إسطنبول وأنطاليا — ٧ ليالي / ٨ أيام', desc: 'طيران مباشر من أربيل + فنادق ٥★ مع إفطار + توصيل مطار وفيزا تركية.' },
+          { tag: 'فيزا + برنامج', icon: '🇦🇪', title: 'دبي وأبوظبي VIP — ٦ أيام', desc: 'تأشيرة الإمارات الرسمية + تذاكر طيران + إقامة فندقية فاخرة وجولات سياحية.' },
+          { tag: 'ملفات السفارات', icon: '🇪🇺', title: 'تأشيرات شنغن أوروبا وبريطانيا وكندا', desc: 'تجهيز ملف الفيزا بالكامل، حجز مواعيد السفارة، التأمين الصحي وخطة السفر.' },
+          { tag: 'طبيعة ساحرة', icon: '🇬🇪', title: 'جورجيا وأذربيجان (تبليسي وباكو)', desc: 'برامج سياحية شاملة مع جولات يومية وسيارة خاصة.' },
+          { tag: 'رحلات إيمانية', icon: '🕋', title: 'برامج العمرة VIP (مكة والمدينة)', desc: 'فنادق مطلة وقريبة من الحرم مع طيران مباشر وتأشيرة كاملة.' },
+          { tag: 'حجز فوري', icon: '🎫', title: 'تذاكر طيران لكافة شركات الطيران العالمية', desc: 'أفضل أسعار الوكلاء المعتمدين على الخطوط التركية والقطرية وفلاي دبي والعراقية.' }
+        ]
+      },
+      en: {
+        dir: 'ltr',
+        t_topLoc: '📍 Kasimlo St (Opp. Kurdistan Bar Assoc., Near 60m St), Erbil • 0750 614 1717',
+        t_brandName: 'Erbilian Travel & Tourism',
+        t_brandSub: 'Aviation & Global Holiday Specialists • Erbil',
+        t_navPkg: 'Packages & Visas',
+        t_navInq: 'Request Quote',
+        t_navOff: 'Erbil Office',
+        t_headerWa: '💬 WhatsApp Desk',
+        t_ratingPill: '★ 4.9 Rated on Google Maps (201+ Verified Traveler Reviews)',
+        t_heroTitle: 'Seamless Global Flights, Visas & Holidays with <span>Erbilian Travel</span>',
+        t_heroDesc: 'One of Erbil’s highest-rated aviation and travel agencies. Direct ticketing from Erbil International Airport (EBL), Schengen & UAE visas, and curated 5-star tours.',
+        t_heroCta1: '🌍 Explore Tours & Visas',
+        t_heroCta2: '📞 0750 614 1717',
+        t_formTitle: 'Instant Flight, Visa & Tour Quote',
+        t_formSub: 'Share your destination and dates for an immediate WhatsApp quote from our aviation desk.',
+        t_lblName: 'Your Full Name',
+        t_lblPhone: 'Mobile / WhatsApp Number',
+        t_lblDest: 'Destination or Visa Service',
+        t_lblDate: 'Travel Dates & Passengers',
+        t_submitBtn: '💬 Get Instant Quote on WhatsApp →',
+        t_pkgHeading: 'Featured Holiday Packages, Visas & Aviation Services',
+        t_pkgSub: 'Direct departures from Erbil with handpicked 4★ & 5★ hotels and VIP transfers.',
+        t_offHeading: 'Main Office Location & Working Hours',
+        t_addrTitle: '📍 Erbil Headquarters',
+        t_addrBody: 'Kasimlo Street, Opposite Kurdistan Bar Association, Near 60m Street, Erbil',
+        t_mapBtn: '🗺 Open in Google Maps',
+        t_hoursTitle: '🕒 Office Hours',
+        t_hoursBody: 'Saturday – Thursday: 9:00 AM – 8:00 PM',
+        t_callBtn: '💬 Official WhatsApp: 0750 614 1717',
+        askBtn: 'Inquire About Offer →',
+        packages: [
+          { tag: 'Bestseller', icon: '🇹🇷', title: 'Istanbul & Antalya — 7 Nights / 8 Days', desc: 'Direct Erbil flights, 5★ hotel with breakfast, private airport transfers & e-Visa support.' },
+          { tag: 'Visa + Stay', icon: '🇦🇪', title: 'Dubai & Abu Dhabi VIP Escape — 6 Days', desc: 'UAE tourist visa, return flights, downtown 4★/5★ hotel & desert safari options.' },
+          { tag: 'Visa Desk', icon: '🇪🇺', title: 'Schengen, UK & Canada Visa File Consulting', desc: 'Complete embassy appointment booking, travel insurance, flight/hotel reservations & file review.' },
+          { tag: 'Caucasus Tours', icon: '🇬🇪', title: 'Georgia & Azerbaijan (Tbilisi & Baku)', desc: 'Tailor-made family and honeymoon packages with private driver-guides.' },
+          { tag: 'Spiritual', icon: '🕋', title: 'VIP Umrah Packages (Makkah & Madinah)', desc: 'Direct flights, 5★ hotels steps from Haram, visa processing & group guidance.' },
+          { tag: 'Aviation Desk', icon: '🎫', title: '24/7 Worldwide Airline Ticketing', desc: 'Competitive agency fares across Turkish Airlines, Qatar Airways, Flydubai, Iraqi Airways & Royal Jordanian.' }
+        ]
+      }
+    };
+
+    function setLanguage(lang) {
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      });
+
+      Object.keys(d).forEach((k) => {
+        if (k.startsWith('t_')) {
+          const el = document.getElementById(k);
+          if (el) el.innerHTML = d[k];
+        }
+      });
+
+      const select = document.getElementById('trDest');
+      select.innerHTML = d.packages.map((p) => `<option value="${p.title}">${p.title}</option>`).join('');
+
+      const grid = document.getElementById('pkgGrid');
+      grid.innerHTML = d.packages.map((p) => `
+        <article class="pkg-card">
+          <div>
+            <div class="pkg-banner">
+              <span style="font-size:0.78rem;font-weight:800;background:rgba(255,255,255,0.18);padding:0.2rem 0.65rem;border-radius:999px;">${p.tag}</span>
+              <span style="font-size:1.75rem;" aria-hidden="true">${p.icon}</span>
+            </div>
+            <div class="pkg-body">
+              <h3 style="margin:0 0 0.45rem;color:var(--navy);">${p.title}</h3>
+              <p style="margin:0 0 1.15rem;color:var(--muted);font-size:0.92rem;">${p.desc}</p>
+              <button type="button" class="btn btn-outline" style="inline-size:100%;" data-pick="${p.title}">${d.askBtn}</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          select.value = btn.dataset.pick;
+          document.getElementById('trName').focus();
+          document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    const form = document.getElementById('tripForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.querySelectorAll('input').forEach((i) => { if (!i.validity.valid) i.classList.add('user-invalid-fallback'); });
+        form.querySelector(':invalid')?.focus();
+        return;
+      }
+      const name = document.getElementById('trName').value.trim();
+      const phone = document.getElementById('trPhone').value.trim();
+      const dest = document.getElementById('trDest').value;
+      const dt = document.getElementById('trDate').value.trim();
+      const msg = encodeURIComponent(`سڵاو ئێربیلیان تراڤڵ ✈️\nداواکاری گەشت / ڤیزا:\n- ناو: ${name}\n- مۆبایل: ${phone}\n- خزمەتگوزاری: ${dest}\n- بەروار و ژمارەی کەس: ${dt}`);
+      window.open(`https://wa.me/9647506141717?text=${msg}`, '_blank', 'noopener');
+    });
+
+    setLanguage('ckb');
+  </script>
+</body>
+</html>
