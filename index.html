@@ -943,6 +943,8 @@
       window.open(`https://wa.me/9647506141717?text=${msg}`, '_blank', 'noopener');
     });
 
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    if (DATA[urlLang]) activeLang = urlLang;
     render();
   </script>
 </body>
